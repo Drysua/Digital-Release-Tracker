@@ -1,0 +1,11 @@
+{
+  "name": "digital-release-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome MV3 extension that tracks digital movie releases from WhenToStream.",
+  "scripts": {
+    "test": "node tests/parser.test.mjs && node tests/notifications.test.mjs",
+    "test:live": "node tests/parser.test.mjs /tmp/wts-november-2026.html /tmp/wts-movie.html && node tests/notifications.test.mjs"
+  }
+}

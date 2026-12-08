@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Release Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="26" height="26" fill="none">
+            <rect x="3" y="3" width="42" height="42" rx="12" fill="url(#brandGradient)"/>
+            <circle cx="9.5" cy="12" r="1.6" fill="#fff" opacity=".7"/>
+            <circle cx="9.5" cy="24" r="1.6" fill="#fff" opacity=".7"/>
+            <circle cx="9.5" cy="36" r="1.6" fill="#fff" opacity=".7"/>
+            <circle cx="38.5" cy="12" r="1.6" fill="#fff" opacity=".7"/>
+            <circle cx="38.5" cy="24" r="1.6" fill="#fff" opacity=".7"/>
+            <circle cx="38.5" cy="36" r="1.6" fill="#fff" opacity=".7"/>
+            <path d="M20 15.5 33 24l-13 8.5V15.5Z" fill="#fff"/>
+            <defs>
+              <linearGradient id="brandGradient" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7C3AED"/>
+                <stop offset="1" stop-color="#A78BFA"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-kicker">DIGITAL RELEASE</span>
+          <strong class="brand-name">TRACKER</strong>
+        </div>
+      </div>
+      <div class="sync-cluster">
+        <div class="sync-info">
+          <span class="sync-label">LAST SYNC</span>
+          <span id="last-sync" class="sync-time">Never</span>
+        </div>
+        <button id="sync-btn" class="sync-btn" type="button" data-action="sync" aria-label="Sync now" title="Sync now">
+          <span class="sync-icon" data-icon="refresh"></span>
+        </button>
+      </div>
+    </header>
+
+    <div id="global-status" class="global-status hidden" role="status"></div>
+
+    <main id="view" class="view" aria-live="polite"></main>
+
+    <nav id="tabbar" class="tabbar" aria-label="Main navigation">
+      <button class="tab is-active" type="button" data-action="tab" data-tab="home" aria-current="page">
+        <span class="tab-icon" data-icon="home"></span>
+        <span class="tab-label">HOME</span>
+      </button>
+      <button class="tab" type="button" data-action="tab" data-tab="watchlist">
+        <span class="tab-icon" data-icon="bookmark"></span>
+        <span class="tab-label">MY LIST</span>
+        <span id="tab-badge" class="tab-badge hidden">0</span>
+      </button>
+      <button class="tab" type="button" data-action="tab" data-tab="discover">
+        <span class="tab-icon" data-icon="compass"></span>
+        <span class="tab-label">DISCOVER</span>
+      </button>
+      <button class="tab" type="button" data-action="tab" data-tab="settings">
+        <span class="tab-icon" data-icon="settings"></span>
+        <span class="tab-label">SETTINGS</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modal-root" class="modal-root hidden" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
